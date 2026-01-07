@@ -1,38 +1,110 @@
-.App {
-  text-align: center;
+.app {
+  padding: 20px;
+  font-family: Arial, sans-serif;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+.controls {
+  margin-bottom: 15px;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
+.controls input {
+  width: 140px;
+  padding: 6px;
+  margin-right: 10px;
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
+.controls button {
+  margin-right: 10px;
+  padding: 6px 12px;
+  cursor: pointer;
+}
+
+.controls button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.message {
+  margin: 10px 0;
+  padding: 10px;
+  border-radius: 6px;
+  font-weight: 500;
+}
+
+.message.success {
+  background-color: #e6fffa;
+  color: #065f46;
+}
+
+.message.error {
+  background-color: #fee2e2;
+  color: #7f1d1d;
+}
+
+.message.info {
+  background-color: #e0f2fe;
+  color: #075985;
+}
+
+.legend {
+  margin-bottom: 10px;
+}
+
+.legend-item {
+  margin-right: 15px;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+}
+
+.legend-item.available {
+  background-color: #e6ffe6;
+}
+
+.legend-item.booked {
+  background-color: #ffb3b3;
+}
+
+.legend-item.new {
+  background-color: #66ff99;
+}
+
+/* 👇 FLOOR ROW */
+.floor {
   display: flex;
-  flex-direction: column;
+  align-items: center;
+}
+
+/* 👇 ROOMS CORRIDOR (THIS IS THE IMPORTANT FIX) */
+.rooms {
+  display: flex;
+  gap: 6px;
+  flex-wrap: nowrap;      /* keep rooms in ONE LINE */
+  overflow-x: auto;       /* scroll if screen is small */
+}
+
+/* 👇 SINGLE ROOM BOX */
+.room {
+  width: 55px;
+  height: 40px;
+  border: 1px solid #333;
+  display: flex;
   align-items: center;
   justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+  font-size: 12px;
+  border-radius: 6px;
+  transition: background-color 0.2s ease;
+  flex-shrink: 0;         /* prevents shrinking */
 }
 
-.App-link {
-  color: #61dafb;
+.available {
+  background-color: #e6ffe6;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+.booked {
+  background-color: #ffb3b3;
+}
+
+.new {
+  background-color: #66ff99;
 }
